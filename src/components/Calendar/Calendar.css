@@ -7,17 +7,43 @@
   margin: 5rem auto 3rem auto;
   display: flex !important;
   flex-direction: row !important;
-  border-radius: 1.5rem;
+  border-radius: 1rem;
   overflow: visible;
-  box-shadow: var(--calendar-shadow);
-  background: white !important; /* The single continuous surface */
+  background: white !important;
   min-height: 800px;
+  /* Layered wall-hanging shadow — denser at bottom like a real hanging object */
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.10),
+    0 4px 8px rgba(0, 0, 0, 0.10),
+    0 12px 24px rgba(0, 0, 0, 0.12),
+    0 30px 60px rgba(0, 0, 0, 0.10),
+    0 60px 100px rgba(0, 0, 0, 0.07);
+  /* Very slight random tilt — like a real calendar hanging on a nail */
+  transform: rotate(-0.4deg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
+
+/* Lift effect on hover — calendar "comes off" the wall */
+.calendar-root:hover {
+  transform: rotate(0deg) translateY(-4px);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.10),
+    0 20px 48px rgba(0, 0, 0, 0.13),
+    0 50px 90px rgba(0, 0, 0, 0.10),
+    0 80px 120px rgba(0, 0, 0, 0.07);
+}
+
 
 @media (max-width: 768px) {
   .calendar-root {
     flex-direction: column !important;
     margin: 1rem auto;
+    /* No tilt on mobile — looks odd on small screens */
+    transform: none;
+  }
+  .calendar-root:hover {
+    transform: none;
   }
   
   .mobile-theme-bar {
@@ -71,28 +97,37 @@
 
 .calendar-hook {
   position: absolute;
-  top: -3rem;
+  top: -3.5rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
   align-items: center;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
 }
 
 .hook-nail {
-  width: 1rem;
-  height: 1rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: radial-gradient(circle at 35% 35%, #d4d4d4, #7a7a7a);
   border-radius: 50%;
-  background: #6b7280;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  border-bottom: 2px solid #4b5563;
+  border: 1.5px solid #888;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.35), inset 0 1px 2px rgba(255,255,255,0.4);
 }
 
-.hook-wire {
-  width: 2px;
+.hook-string {
+  width: 1.5px;
   height: 1.5rem;
-  background: #9ca3af;
+  background: linear-gradient(to bottom, #888, #aaa);
 }
+
+/* also support original "hook-wire" class name from SpiralBinder markup */
+.hook-wire {
+  width: 1.5px;
+  height: 1.5rem;
+  background: linear-gradient(to bottom, #888, #aaa);
+}
+
 
 /* Main Calendar Section */
 .calendar-main {

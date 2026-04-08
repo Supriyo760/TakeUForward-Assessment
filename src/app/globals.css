@@ -6,7 +6,12 @@
   --theme-primary: #0ea5e9;
   --theme-light: #e0f2fe;
   
-  --calendar-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15);
+  /* Layered hanging shadow — ambient + key + contact */
+  --calendar-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.08),
+    0 8px 16px rgba(0, 0, 0, 0.10),
+    0 20px 40px rgba(0, 0, 0, 0.12),
+    0 40px 80px rgba(0, 0, 0, 0.08);
   --paper-texture: url("https://www.transparenttextures.com/patterns/linen.png");
 }
 
@@ -17,14 +22,18 @@
 }
 
 body {
-  background: #f0f2f5;
+  /* Realistic wall — light warm gray with subtle noise texture */
+  background-color: #e8e9eb;
+  background-image:
+    url("https://www.transparenttextures.com/patterns/concrete-wall-2.png");
+  background-repeat: repeat;
   color: var(--foreground);
   font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  align-items: center;
-  padding: 2rem 1rem;
+  align-items: flex-start;
+  padding: 3rem 1rem 4rem;
 }
 
 main {
@@ -32,6 +41,7 @@ main {
   display: flex;
   justify-content: center;
 }
+
 
 /* 3D page flip animation — slowed for a satisfying page-turn feel */
 @keyframes pageFlipOut {
