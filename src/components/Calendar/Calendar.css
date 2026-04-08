@@ -1,0 +1,749 @@
+/* Calendar Component Styles */
+
+.calendar-root {
+  position: relative;
+  width: calc(100% - 4rem);
+  max-width: 1100px;
+  margin: 5rem auto 3rem auto;
+  display: flex !important;
+  flex-direction: row !important;
+  border-radius: 1.5rem;
+  overflow: visible;
+  box-shadow: var(--calendar-shadow);
+  background: white !important; /* The single continuous surface */
+  min-height: 800px;
+}
+
+@media (max-width: 768px) {
+  .calendar-root {
+    flex-direction: column !important;
+    margin: 1rem auto;
+  }
+  
+  .mobile-theme-bar {
+    height: 0.5rem;
+    width: 100%;
+    display: block;
+  }
+}
+
+@media (min-width: 769px) {
+  .mobile-theme-bar {
+    display: none;
+  }
+}
+
+
+/* Spiral Binder */
+.spiral-binder {
+  position: absolute;
+  top: -1.25rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 3rem;
+  z-index: 50;
+}
+
+.spiral-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spiral-hole {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: #d1d5db;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.spiral-metal {
+  width: 0.75rem;
+  height: 2rem;
+  border: 2px solid #9ca3af;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #d1d5db, #ffffff, #9ca3af);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.calendar-hook {
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hook-nail {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #6b7280;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  border-bottom: 2px solid #4b5563;
+}
+
+.hook-wire {
+  width: 2px;
+  height: 1.5rem;
+  background: #9ca3af;
+}
+
+/* Main Calendar Section */
+.calendar-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  background: transparent !important;
+  min-width: 0;
+  position: relative;
+}
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  overflow: hidden;
+  border-top-left-radius: 1.5rem;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.hero-banner:hover .hero-image {
+  transform: scale(1.05);
+}
+
+.hero-overlay-large {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 66%;
+  height: 100%;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%, 40% 60%);
+  opacity: 0.85;
+  z-index: 10;
+  mix-blend-mode: multiply;
+}
+
+.hero-overlay-small {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  clip-path: polygon(0 60%, 100% 100%, 0 100%);
+  opacity: 0.6;
+  z-index: 5;
+  mix-blend-mode: multiply;
+}
+
+.hero-text {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  color: white;
+  text-align: right;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  z-index: 20;
+}
+
+.hero-year {
+  font-size: 1.25rem;
+  font-weight: 300;
+  opacity: 0.8;
+  line-height: 1;
+}
+
+.hero-month {
+  font-size: 3.5rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.25rem;
+}
+
+/* Navigation & Grid */
+.calendar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-month-picker-wrapper {
+  position: relative;
+}
+
+.nav-month-label {
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1f2937;
+  letter-spacing: -0.02em;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  transition: background 0.15s;
+  font-family: inherit;
+}
+
+.nav-month-label:hover {
+  background: #f3f4f6;
+}
+
+.month-picker-dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 100;
+  background: white;
+  border-radius: 1rem;
+  box-shadow: 0 10px 40px -8px rgba(0,0,0,0.18);
+  padding: 1rem;
+  min-width: 220px;
+  border: 1px solid #f1f5f9;
+  animation: dropdownFadeIn 0.15s ease;
+}
+
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.picker-year-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.picker-year-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.picker-year-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+  color: #6b7280;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.5rem;
+  transition: background 0.15s;
+  font-family: inherit;
+  line-height: 1;
+}
+
+.picker-year-btn:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.picker-months-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.35rem;
+}
+
+.picker-month-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
+  padding: 0.45rem 0.2rem;
+  border-radius: 0.5rem;
+  transition: background 0.15s, color 0.15s;
+  font-family: inherit;
+  text-align: center;
+}
+
+.picker-month-btn:hover:not(.active) {
+  background: #f9fafb;
+}
+
+.picker-month-btn.active {
+  font-weight: 800;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-btn {
+  padding: 0.5rem;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #4b5563;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.theme-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-dot {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.theme-dot.active {
+  border-color: #4b5563;
+  transform: scale(1.1);
+}
+
+.calendar-grid-container {
+  padding: 2rem;
+  background: transparent;
+  background-image: var(--paper-texture);
+  transition: opacity 0.15s ease;
+  flex: 1;
+  transform-origin: top center;
+}
+
+.calendar-grid-container.flipping {
+  animation: pageFlipOut 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+.weekday-header {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 0.5rem;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 0.5rem 0;
+  letter-spacing: -0.02em;
+  color: #9ca3af;
+}
+
+.date-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.date-cell {
+  position: relative;
+  height: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.date-cell:disabled {
+  opacity: 0.1;
+  cursor: default;
+}
+
+.date-cell:not(:disabled):hover {
+  background: #f9fafb;
+}
+
+.date-text {
+  font-size: 1rem;
+  position: relative;
+  z-index: 10;
+}
+
+.date-cell.today .date-text {
+  color: #2563eb;
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.date-cell.in-range {
+  border-radius: 0;
+}
+
+.date-cell.range-start {
+  border-top-left-radius: 0.75rem;
+  border-bottom-left-radius: 0.75rem;
+  color: white !important;
+}
+
+.date-cell.range-end {
+  border-top-right-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+  color: white !important;
+}
+
+.date-cell.range-solo {
+  border-radius: 0.75rem;
+}
+
+.holiday-dot {
+  position: absolute;
+  bottom: 0.4rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.holiday-tooltip {
+  position: absolute;
+  top: -2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1f2937;
+  color: white;
+  font-size: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.4rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 50;
+  max-width: 180px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.date-cell:hover .holiday-tooltip {
+  opacity: 1;
+}
+
+/* Notes Sidebar */
+/* Notes Section */
+.notes-sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  background: transparent !important;
+  display: flex;
+  flex-direction: column;
+  border: none !important;
+  z-index: 20;
+  box-shadow: none !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative theme-accent stripe across the top */
+.notes-sidebar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--theme-primary);
+  opacity: 0.7;
+  border-top-right-radius: 1.5rem;
+}
+
+/* Inner padded wrapper so the stripe sits flush */
+.notes-sidebar-inner {
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .notes-sidebar {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid #f1f5f9;
+  }
+  .notes-sidebar::before {
+    border-radius: 0;
+  }
+}
+
+/* ── Header ── */
+.notes-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+}
+
+.notes-icon-wrap {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  background: var(--theme-light, #e0f2fe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.3s;
+}
+
+.notes-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #374151;
+}
+
+/* ── Date context chip ── */
+.selection-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--theme-primary, #0ea5e9);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.6rem;
+  background: var(--theme-light, #e0f2fe);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+/* ── Textarea area ── */
+.notes-input-area {
+  margin-bottom: 1.5rem;
+}
+
+.textarea-wrapper {
+  position: relative;
+  background: #f8fafc;
+  border-radius: 0.75rem;
+  border: 1.5px solid #e2e8f0;
+  padding: 0.75rem 0.75rem 2.5rem 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.textarea-wrapper:focus-within {
+  border-color: var(--theme-primary, #0ea5e9);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15); /* Safe cross-browser fallback; theme accent at 15% opacity */
+}
+
+
+.notes-textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  resize: none;
+  height: 80px;
+  color: #1e293b;
+  font-family: inherit;
+}
+
+.notes-textarea::placeholder {
+  color: #cbd5e1;
+}
+
+.notes-textarea:focus {
+  outline: none;
+}
+
+/* ── Add button ── */
+.add-note-btn {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.6rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity: 0;
+  transform: scale(0.7);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.add-note-btn.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.add-note-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+
+/* ── Notes list ── */
+.notes-list {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.notes-list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.notes-list::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+/* ── Empty state ── */
+.empty-notes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 2rem 0;
+  color: #94a3b8;
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+.empty-notes-icon {
+  font-size: 2.2rem;
+  opacity: 0.5;
+  margin-bottom: 0.25rem;
+}
+
+.empty-notes-label {
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ── Note card ── */
+.note-item {
+  position: relative;
+  background: white;
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-left: 3px solid transparent;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.04);
+  transition: all 0.2s ease;
+}
+
+.note-item:hover {
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.06);
+  transform: translateY(-1px);
+}
+
+.note-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.note-date {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--theme-primary, #0ea5e9);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.delete-note {
+  opacity: 0;
+  border: none;
+  background: #fee2e2;
+  color: #ef4444;
+  cursor: pointer;
+  transition: all 0.2s;
+  padding: 3px 5px;
+  border-radius: 0.35rem;
+  display: flex;
+  align-items: center;
+}
+
+.note-item:hover .delete-note {
+  opacity: 1;
+}
+
+.delete-note:hover {
+  background: #ef4444;
+  color: white;
+}
+
+.note-text {
+  font-size: 0.83rem;
+  color: #334155;
+  line-height: 1.55;
+  word-break: break-word;
+}
+
+/* ── Footer ── */
+.notes-footer {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.6rem;
+  color: #d1d5db;
+  font-style: italic;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+

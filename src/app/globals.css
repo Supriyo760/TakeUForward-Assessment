@@ -1,26 +1,52 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
+  --background: #fdfdfd;
   --foreground: #171717;
+  
+  /* Theme variables - will be overridden by ThemeContext */
+  --theme-primary: #0ea5e9;
+  --theme-light: #e0f2fe;
+  
+  --calendar-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15);
+  --paper-texture: url("https://www.transparenttextures.com/patterns/linen.png");
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
 body {
-  background: var(--background);
+  background: #f0f2f5;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 3D page flip animation — slowed for a satisfying page-turn feel */
+@keyframes pageFlipOut {
+  0%   { transform: perspective(1200px) rotateX(0deg) translateY(0); opacity: 1; }
+  40%  { transform: perspective(1200px) rotateX(-60deg) scaleY(0.88); opacity: 0.7; }
+  100% { transform: perspective(1200px) rotateX(-90deg) scaleY(0.6); opacity: 0; }
+}
+
+@keyframes pageFlipIn {
+  0%   { transform: perspective(1200px) rotateX(90deg) scaleY(0.6); opacity: 0; }
+  60%  { transform: perspective(1200px) rotateX(60deg) scaleY(0.88); opacity: 0.7; }
+  100% { transform: perspective(1200px) rotateX(0deg) translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.4); }
 }
